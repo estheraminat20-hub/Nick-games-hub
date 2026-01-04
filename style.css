@@ -1,0 +1,118 @@
+/* ==== GENERAL STYLING ==== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0f172a;
+  color: white;
+  padding: 20px;
+  margin: 0;
+}
+
+h1 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+p {
+  margin: 5px 0;
+}
+
+a {
+  color: #22c55e;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* SEARCH BAR */
+.search-container input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+/* CATEGORY BUTTONS */
+.category-container {
+  margin: 10px 0;
+}
+
+.category-btn {
+  padding: 6px 12px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 6px;
+  background-color: #334155;
+  color: white;
+  cursor: pointer;
+}
+
+.category-btn.active {
+  background-color: #22c55e;
+  color: black;
+}
+
+/* ==== CARD STYLING ==== */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #020617;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+  flex-wrap: wrap;
+}
+
+/* IMAGE ICON */
+.icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* TEXT CONTAINER FOR CARD */
+.card-text {
+  flex: 1;
+}
+
+/* CARD HEADINGS */
+.card h3 {
+  margin: 0;
+  color: #38bdf8;
+}
+
+.card p {
+  color: #cbd5f5;
+  margin: 4px 0 0 0;
+}
+
+/* DOWNLOAD BUTTON */
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  background-color: #22c55e;
+  color: black;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* RESPONSIVE (small screens) */
+@media screen and (max-width: 500px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card a {
+    margin-top: 8px;
+  }
+}

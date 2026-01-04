@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nick Games Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>🎮 Nick Games Hub</h1>
+  <p>Download and discover cool games & apps</p>
+
+  <!-- SEARCH BAR -->
+  <div class="search-container">
+    <input type="text" id="search" placeholder="Search games or apps...">
+  </div>
+
+  <!-- CATEGORY BUTTONS -->
+  <div class="category-container">
+    <button class="category-btn active" onclick="filterCategory('all')">All</button>
+    <button class="category-btn" onclick="filterCategory('games')">Games</button>
+    <button class="category-btn" onclick="filterCategory('apps')">Apps</button>
+  </div>
+
+  <!-- CARDS -->
+
+  <!-- Zombie Game Card -->
+  <div class="card" data-category="games">
+    <img src="zombie.png" class="icon">
+    <div class="card-text">
+      <h3>Zombie Survival</h3>
+      <p>Offline open-world zombie game</p>
+      <a href="#">Download</a>
+    </div>
+  </div>
+
+  <!-- RPG Game Card -->
+  <div class="card" data-category="games">
+    <img src="rpg.png" class="icon">
+    <div class="card-text">
+      <h3>Open World RPG</h3>
+      <p>Explore a huge world offline</p>
+      <a href="#">Download</a>
+    </div>
+  </div>
+
+  <!-- Strategy Game Card -->
+  <div class="card" data-category="games">
+    <img src="strategy.png" class="icon">
+    <div class="card-text">
+      <h3>Strategy Master</h3>
+      <p>Think, plan, and conquer</p>
+      <a href="#">Download</a>
+    </div>
+  </div>
+
+  <!-- Add more apps/cards here -->
+  <!-- Example App Card -->
+  <!--
+  <div class="card" data-category="apps">
+    <img src="someapp.png" class="icon">
+    <div class="card-text">
+      <h3>Photo Editor</h3>
+      <p>Edit photos offline</p>
+      <a href="#">Download</a>
+    </div>
+  </div>
+  -->
+
+  <!-- JAVASCRIPT FOR SEARCH & CATEGORY -->
+  <script>
+    const searchInput = document.getElementById('search');
+    const cards = document.querySelectorAll('.card');
+    const categoryBtns = document.querySelectorAll('.category-btn');
+
+    // SEARCH FUNCTION
+    searchInput.addEventListener('input', () => {
+      const term = searchInput.value.toLowerCase();
+      cards.forEach(card => {
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        const desc = card.querySelector('p').innerText.toLowerCase();
+        if (title.includes(term) || desc.includes(term)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+
+    // CATEGORY FILTER FUNCTION
+    function filterCategory(cat) {
+      categoryBtns.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-category') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
